@@ -73,7 +73,7 @@
 
     <div class="flex min-h-screen">
         <aside class="w-64 bg-slate-800 text-white p-4 flex-shrink-0 sticky top-0 h-screen">
-            <h1 class="text-2xl font-bold mb-6 text-center">JS DSA Training</h1>
+            <h1 class="text-2xl font-bold mb-6 text-center">DSA Training in Javascript</h1>
             <nav class="flex flex-col space-y-2">
                 <a href="#intro" class="nav-link active px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-rocket w-6"></i> Introduction</a>
                 <a href="#arrays" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-list-ol w-6"></i> Arrays</a>
@@ -95,8 +95,8 @@
             </div>
             
             <div id="intro" class="content-section active">
-                <h2 class="text-4xl font-bold mb-4">Welcome & The Big Picture</h2>
-                <p class="text-lg text-slate-600 mb-8">This session is designed to solidify your understanding of two fundamental data structures in JavaScript: Arrays and Strings. We'll move beyond the basics to focus on performance, efficiency, and the practical application of these concepts in real-world scenarios and technical interviews.</p>
+                 <h2 class="text-4xl font-bold mb-4">Welcome to the session!</h2>
+                <p class="text-lg text-slate-600 mb-8">This session is designed to solidify your understanding of fundamental data structures in JavaScript throughout the week. Today's focus: Arrays and Strings. We'll move beyond the basics to focus on performance, efficiency, and by the end we'll look into the practical application of these concepts in real-world scenarios</p>
                 
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-2xl font-bold mb-4">Understanding Big O Notation ⏱️</h3>
@@ -327,7 +327,7 @@ numbers.<span class="function">splice</span>(<span class="number">2</span>, <spa
 
             </div>
             
-            <div class="mb-10"></div>
+            <!-- <div class="mb-10"></div>
             
             <div id="strings-concept" class="content-section">
                 <h2 class="text-4xl font-bold mb-4">Strings: Fundamentals & Immutability</h2>
@@ -409,11 +409,251 @@ numbers.<span class="function">splice</span>(<span class="number">2</span>, <spa
 <span class="comment">// Result: "Visit Apple!"</span></pre>
                     </div>
                 </div>
+            </div> -->
+<div class="mb-10"></div>
+            
+            <div id="strings-concept" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Strings: Fundamentals & Immutability</h2>
+                <p class="text-lg text-slate-600 mb-8">In JavaScript, strings are primitive, immutable data types used for storing and manipulating text. Understanding their properties is crucial for efficient text processing.</p>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">String Definition & Methods</h3>
+                    <p class="mb-4">JavaScript strings are used for storing and manipulating text. It can contain zero or more characters within quotes.</p>
+                    
+                    <h4 class="text-xl font-semibold mb-2">Methods to Implement Strings</h4>
+                    <p class="mb-2">There are mainly two methods for implementing strings:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li>Use either single (') or double (") quotes to write strings.</li>
+                        <li>Quotes can be used inside a string, as long as they don't match the quotes surrounding the string.</li>
+                    </ul>
+                    <div class="code-block">
+<pre><span class="comment">// method-1 (Using different quotes)</span>
+<span class="keyword">var</span> x = <span class="string">"GeeksforGeeks"</span>;
+<span class="keyword">var</span> y = <span class="string">'A computer science portal'</span>;  
+<span class="comment">// Output: GeeksforGeeks\nA computer science portal</span>
+
+<span class="comment">// method-2 (Mixing quotes)</span>
+<span class="keyword">var</span> a = <span class="string">"'GeeksforGeeks'"</span>;
+<span class="keyword">var</span> b = <span class="string">"A 'computer' 'science' portal"</span>;     
+<span class="comment">// Output: 'GeeksforGeeks'\nA 'computer' 'science' portal</span></pre>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold mb-2 mt-6">Special Characters (Escape Sequences)</h4>
+                    <p class="mb-2">To use the same type of quotes within a string, you must use the <strong class="font-bold">backslash escape character</strong> (`\`). The backslash turns special characters into normal string characters. The sequence `\"` is used to insert a double quote in a string, and `\'` for a single quote.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> x = <span class="string">"\"GeeksforGeeks\" A \'computer science\' portal"</span>;  
+<span class="comment">// Output: "GeeksforGeeks" A 'computer science' portal</span></pre>
+                    </div>
+
+                    <h4 class="text-xl font-semibold mb-2 mt-6">String Length Property</h4>
+                    <p class="mb-2">The length of a string can be found using the <strong class="font-bold">`.length`</strong> property. This is an O(1) operation as the length is stored with the string data.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> s = <span class="string">"GeeksforGeeks"</span>;
+<span class="keyword">var</span> message=<span class="string">"Length of \""</span> + s + <span class="string">"\" is :"</span>;
+<span class="comment">// Output: Length of "GeeksforGeeks" is : 13</span></pre>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold mb-2 mt-6">String Breaking (Multi-line)</h4>
+                    <p class="mb-2">To divide a string over multiple lines for readability, the `\` symbol can be used (but is not preferred). The preferred method is to use the <strong class="font-bold">+ symbol</strong> to concatenate string literals on separate lines.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> longString = <span class="string">"This is a"</span> +
+                 <span class="string">"very long"</span> +
+                 <span class="string">"string."</span>;
+</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10"></div>
+        
+              <div id="string-methods" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">String Methods Reference</h2>
+                <p class="text-lg text-slate-600 mb-8">A comprehensive guide to built-in JavaScript String methods, focusing on their non-mutating behavior, usage, and examples.</p>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Built-in String Methods Glossary 📜</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-base">
+                        <li>
+                            <strong class="font-bold">search():</strong> Used to search a string for a specific value or an expression. It returns the position of the match.
+                        </li>
+                        <li>
+                            <strong class="font-bold">split():</strong> Used to split a string into an array of substrings.
+                        </li>
+                        <li>
+                            <strong class="font-bold">startsWith():</strong> Used to check whether a string begins with the specified characters.
+                        </li>
+                        <li>
+                            <strong class="font-bold">slice():</strong> Used to extract a part of a string and return a new string.
+                        </li>
+                        <li>
+                            <strong class="font-bold">concat():</strong> Used to combine texts of two strings and return a new string.
+                        </li>
+                        <li>
+                            <strong class="font-bold">charAt():</strong> Used to return the character at the specified index.
+                        </li>
+                        <li>
+                            <strong class="font-bold">indexOf():</strong> Used to return the index, within the string object, which occurs first, of the specified value. It returns -1 if the object is not found.
+                        </li>
+                        <li>
+                            <strong class="font-bold">lastIndexOf():</strong> Used to return the index, within the string object, which occurs last, of the specified value. It returns -1 if the object is not found.
+                        </li>
+                        <li>
+                            <strong class="font-bold">match():</strong> Used to match a regular expression against a string.
+                        </li>
+                        <li>
+                            <strong class="font-bold">replace():</strong> Used to find a match between a regular expression and a string. The matched substring is replaced with a new substring.
+                        </li>
+                        <li>
+                            <strong class="font-bold">substr():</strong> Used to return the characters in a string, beginning at the specified location, through the specified number of characters.
+                        </li>
+                        <li>
+                            <strong class="font-bold">substring():</strong> Used to return the characters in a string between the two specified indexes.
+                        </li>
+                        <li>
+                            <strong class="font-bold">toLowerCase():</strong> Used to convert the string value which is called, to lower case.
+                        </li>
+                        <li>
+                            <strong class="font-bold">toUpperCase():</strong> Used to convert the string value which is called, to upper case.
+                        </li>
+                        <li>
+                            <strong class="font-bold">valueOf():</strong> Used to return the primitive value of the specified object.
+                        </li>
+                    </ul>
+                </div>
+
+                <h3 class="text-3xl font-bold mb-6 mt-10">String Methods: Practical Examples</h3>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">1. `search()`</h4>
+                    <p class="mb-2">Searches for a specified value or regular expression and returns the **index** of the first match. Returns `-1` if no match is found.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> text = <span class="string">'Hello world, welcome to the world.'</span>;
+<span class="keyword">const</span> position = text.<span class="function">search</span>(<span class="string">/world/</span>); <span class="comment">// position: 6</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">2. `split()`</h4>
+                    <p class="mb-2">Splits a string into an **array of substrings** based on a specified separator.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> tags = <span class="string">'js,dsa,coding'</span>;
+<span class="keyword">const</span> tagArray = tags.<span class="function">split</span>(<span class="string">','</span>); <span class="comment">// tagArray: ['js', 'dsa', 'coding']</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">3. `startsWith()`</h4>
+                    <p class="mb-2">Checks if a string begins with the characters of a specified string. Returns a **boolean**.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> url = <span class="string">'https://example.com'</span>;
+<span class="keyword">const</span> isSecure = url.<span class="function">startsWith</span>(<span class="string">'https'</span>); <span class="comment">// isSecure: true</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">4. `slice()`</h4>
+                    <p class="mb-2">Extracts a section of a string and returns it as a **new string**. It can take negative arguments to count from the end.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> fruit = <span class="string">'Apple, Banana, Kiwi'</span>;
+<span class="keyword">const</span> part = fruit.<span class="function">slice</span>(<span class="number">7</span>, <span class="number">13</span>); <span class="comment">// part: 'Banana'</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">5. `concat()`</h4>
+                    <p class="mb-2">Combines the text of two or more strings and returns a **new string**. (The `+` operator or template literals are typically preferred.)</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> s1 = <span class="string">'Hello'</span>;
+<span class="keyword">const</span> s2 = <span class="string">' World!'</span>;
+<span class="keyword">const</span> greeting = s1.<span class="function">concat</span>(s2); <span class="comment">// greeting: 'Hello World!'</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">6. `charAt()`</h4>
+                    <p class="mb-2">Returns the character at the specified index (position). The first character is at index `0`.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> word = <span class="string">'Javascript'</span>;
+<span class="keyword">const</span> char = word.<span class="function">charAt</span>(<span class="number">1</span>); <span class="comment">// char: 'a'</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">7. `indexOf()`</h4>
+                    <p class="mb-2">Returns the index of the **first** occurrence of a specified value in a string. Returns `-1` if not found.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> sentence = <span class="string">'Code review, code deployment.'</span>;
+<span class="keyword">const</span> index = sentence.<span class="function">indexOf</span>(<span class="string">'code'</span>); <span class="comment">// index: 6</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">8. `lastIndexOf()`</h4>
+                    <p class="mb-2">Returns the index of the **last** occurrence of a specified value in a string. Returns `-1` if not found.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> sentence = <span class="string">'Code review, code deployment.'</span>;
+<span class="keyword">const</span> index = sentence.<span class="function">lastIndexOf</span>(<span class="string">'code'</span>); <span class="comment">// index: 14</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">9. `match()`</h4>
+                    <p class="mb-2">Retrieves the result of matching a string against a **regular expression**. Returns an **array** of matches or `null`.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> text = <span class="string">'1 fish, 2 fish, red fish, blue fish'</span>;
+<span class="keyword">const</span> matches = text.<span class="function">match</span>(<span class="string">/fish/g</span>); <span class="comment">// matches: ['fish', 'fish', 'fish', 'fish']</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">10. `replace()`</h4>
+                    <p class="mb-2">Searches for a specified value or regex and replaces the matched substring with a new substring. Returns a **new string**.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> text = <span class="string">'Mr Blue has a blue house.'</span>;
+<span class="keyword">const</span> newText = text.<span class="function">replace</span>(<span class="string">'Blue'</span>, <span class="string">'Red'</span>); <span class="comment">// newText: 'Mr Red has a blue house.'</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">11. `substr()` (Legacy)</h4>
+                    <p class="mb-2">Returns the characters in a string starting at the specified location, through the specified **number of characters**. This method is largely considered legacy/deprecated; prefer `slice()` or `substring()`. </p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> message = <span class="string">'Developer'</span>;
+<span class="keyword">const</span> part = message.<span class="function">substr</span>(<span class="number">3</span>, <span class="number">5</span>); <span class="comment">// part: 'eloper' (start index 3, grab 5 characters)</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">12. `substring()`</h4>
+                    <p class="mb-2">Returns the characters in a string between two specified indexes. It gracefully handles index arguments where the start index is greater than the end index.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> text = <span class="string">'Developer'</span>;
+<span class="keyword">const</span> part = text.<span class="function">substring</span>(<span class="number">0</span>, <span class="number">4</span>); <span class="comment">// part: 'Deve' (start 0, end up to 4)</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">13. `toLowerCase()` and 14. `toUpperCase()`</h4>
+                    <p class="mb-2">Converts the string to all lower or all upper-case characters. Both return a **new string**.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> name = <span class="string">'JavaScript'</span>;
+<span class="keyword">const</span> lower = name.<span class="function">toLowerCase</span>(); <span class="comment">// lower: 'javascript'</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h4 class="text-xl font-bold mb-2">15. `valueOf()`</h4>
+                    <p class="mb-2">Returns the primitive value of a String object. Primarily used when working with `new String()` objects, which is generally discouraged.</p>
+                    <div class="code-block">
+                        <pre><span class="keyword">const</span> obj = <span class="keyword">new</span> String(<span class="string">'test'</span>);
+<span class="keyword">const</span> primitive = obj.<span class="function">valueOf</span>(); <span class="comment">// primitive: 'test'</span></pre>
+                    </div>
+                </div>
             </div>
 
             <div class="mb-10"></div>
 
-            <div id="problems" class="content-section">
+            <!-- <div id="problems" class="content-section">
                 <h2 class="text-4xl font-bold mb-4">Exercises & Techniques</h2>
                 <p class="text-lg text-slate-600 mb-8">Let's apply our knowledge to solve common interview and production problems efficiently.</p>
 
@@ -467,7 +707,7 @@ function twoSumUnsorted(nums, target) {
 </pre>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <div class="mb-10"></div>
 
@@ -718,8 +958,8 @@ console.<span class="function">log</span>(word);</pre>
 
                     </form>
 
-                    <button id="submitQuizBtnArrayString" class="submit-quiz-btn mt-8 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-bold" data-quiz-id="arrayStringQuiz">Submit Quiz</button>
-                    <div id="quizResultSummaryArrayString" class="mt-4 font-bold text-lg hidden"></div>
+                    <!-- <button id="submitQuizBtnArrayString" class="submit-quiz-btn mt-8 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-bold" data-quiz-id="arrayStringQuiz">Submit Quiz</button> -->
+                    <!-- <div id="quizResultSummaryArrayString" class="mt-4 font-bold text-lg hidden"></div> -->
                 </div>
             </div>
 
@@ -897,8 +1137,8 @@ console.<span class="function">log</span>(word);</pre>
 
                     </form>
 
-                    <button id="submitQuizBtnComplexity" class="submit-quiz-btn mt-8 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-bold" data-quiz-id="complexityQuiz">Submit Quiz</button>
-                    <div id="quizResultSummaryComplexity" class="mt-4 font-bold text-lg hidden"></div>
+                    <!-- <button id="submitQuizBtnComplexity" class="submit-quiz-btn mt-8 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-bold" data-quiz-id="complexityQuiz">Submit Quiz</button>
+                    <div id="quizResultSummaryComplexity" class="mt-4 font-bold text-lg hidden"></div> -->
                 </div>
             </div>
 
