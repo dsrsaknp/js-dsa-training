@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS DSA Training: Arrays & Strings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .nav-link.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        /* Custom styles for the code block (used for all examples) */
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        .code-block .comment { color: #64748b; }
+        .code-block .keyword { color: #93c5fd; }
+        .code-block .function { color: #a78bfa; }
+        .code-block .string { color: #fde047; }
+        .code-block .number { color: #6ee7b7; }
+        
+        .big-o-table th {
+            text-align: left;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .big-o-table td {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        /* Custom styles for the method sections to separate the parts */
+        .method-section {
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 1.5rem;
+        }
+        /* Add a custom transition for hidden text in the sidebar */
+        .nav-link span, #sidebar-title, #shareSummaryBtn span {
+            transition: opacity 0.3s, width 0.3s, visibility 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <div class="flex min-h-screen">
+        <aside id="sidebar" class="w-64 bg-slate-800 text-white p-4 flex-shrink-0 sticky top-0 h-screen transition-all duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h1 id="sidebar-title" class="text-2xl font-bold transition-opacity duration-300">DSA Training in Javascript</h1>
+                <button id="sidebar-toggle" class="text-white hover:text-blue-400 transition transform duration-300 p-1">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-2">
+                <a href="#intro" class="nav-link active px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-rocket w-6"></i> <span class="ml-3">Introduction</span>
+                </a>
+                <a href="#arrays" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-list-ol w-6"></i> <span class="ml-3">Arrays</span>
+                </a>
+                <a href="#array-methods" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-tools w-6"></i> <span class="ml-3">Array Methods</span>
+                </a>
+                <a href="#strings-concept" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-font w-6"></i> <span class="ml-3">Strings</span>
+                </a>
+                <a href="#string-methods" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-grip-lines w-6"></i> <span class="ml-3">String Methods</span>
+                </a>
+                <a href="#algorithms" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-puzzle-piece w-6"></i> <span class="ml-3">Algorithms</span>
+                </a>
+                <a href="#problems" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-code w-6"></i> <span class="ml-3">Exercises</span>
+                </a>
+                <a href="#quiz" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700 flex items-center">
+                    <i class="fas fa-question-circle w-6"></i> <span class="ml-3">Quiz</span>
+                </a>
+            </nav>
+            <div class="mt-8 text-center">
+                <button id="shareSummaryBtn" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition flex justify-center items-center">
+                    <i class="fas fa-file-export mr-2 flex-shrink-0"></i> <span class="transition-opacity duration-300">Export Summary</span>
+                </button>
+            </div>
+        </aside>
+
+        <main id="main-content-area" class="flex-grow p-6 md:p-10">
+            
+            <div id="intro" class="content-section active">
+                <h2 class="text-4xl font-bold mb-4">Welcome to the session!</h2>
+                <p class="text-lg text-slate-600 mb-8">This session is designed to solidify your understanding of fundamental data structures in JavaScript throughout the week. Today's focus: Arrays and Strings. We'll move beyond the basics to focus on performance, efficiency, and by the end we'll look into the practical application of these concepts in real-world scenarios</p>
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">What are data structures? 💾</h3>
+                    <p class="mb-4">Data structures are specialized ways of organizing, managing, and storing data in a computer so that it can be **accessed and modified efficiently**. They are the fundamental building blocks used to design algorithms. Choosing the correct structure (like an Array, List, Tree, or Graph) is the first critical step in solving a computational problem efficiently.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Why do we need to have an understanding on data structures? 🧠</h3>
+                    <!-- <p class="mb-4 text-slate-500 italic">--- Trainees to answer ---</p> -->
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">What is an Algorithm? ⚙️</h3>
+                    <p class="mb-4">An algorithm is a **finite set of unambiguous instructions** used to solve a specific problem or perform a computation. It is the sequence of steps that a program follows to manipulate the data held within a data structure.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Good Algorithm Criteria ✅</h3>
+                    <ul class="list-decimal list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Correctness:</strong> Does the algorithm produce the desired output and give a solution in a finite number of steps?
+                        </li>
+                        <li>
+                            <strong class="font-bold">Efficiency:</strong> How much resources (in terms of memory and time) does it take to execute that? This is the primary focus of Algorithm Analysis.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Why data structures or even studying this important? 🤔</h3>
+                    <!-- <p class="mb-4 text-slate-500 italic">--- Trainees to answer ---</p> -->
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Analysis of Algorithms 📈</h3>
+                    <p class="mb-2">Algorithm analysis is the process of finding the amount of resources (time and memory) required by the algorithm to execute.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Goal of analysis:</strong> To estimate the efficiency of an algorithm by quantifying its complexity.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Run Time analysis:</strong> Predicting the time required by an algorithm, typically measured by the number of elementary operations it performs.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Compare Algorithms:</strong> Allowing us to choose the most efficient solution when multiple algorithms exist for the same problem.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Rate of growth:</strong> Examining how the running time increases as the input size ($n$) grows.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Types of Analysis 📊</h3>
+                    <p class="mb-2">Algorithms are typically analyzed by considering different scenarios of the input data:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Worst Case:</strong> The maximum number of steps an algorithm takes for any input of size $n$.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Best Case:</strong> The minimum number of steps an algorithm takes for any input of size $n$.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Average Case:</strong> The expected number of steps an algorithm takes for a randomly generated input.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Asymptotic Notation (Formalizing Growth) 📐</h3>
+                    <p class="mb-2">Asymptotic notations provide a mathematical way to describe the efficiency of an algorithm as the input size tends towards infinity. They abstract away constant factors and focus purely on the rate of growth.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Big O Notation ($O$):</strong> Upper bound (Worst Case)
+                        </li>
+                        <li>
+                            <strong class="font-bold">Omega Notation ($\Omega$):</strong> Lower bound (Best Case)
+                        </li>
+                        <li>
+                            <strong class="font-bold">Theta Notation ($\Theta$):</strong> Tight bound (Average Case, where $\Omega$ and $O$ are the same)
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">Understanding Big O Notation ⏱️</h3>
+                    
+                    <h4 class="text-xl font-semibold mb-2">Definition and Function</h4>
+                    <p class="mb-4">Big O notation (O) is the mathematical language we use to describe the time complexity (how long an algorithm takes to run) or space complexity (how much memory it uses). Crucially, it doesn't measure runtime in seconds, but rather the rate of growth of operations as the input size (n) increases. We focus on the worst-case scenario.</p>
+
+                    <h4 class="text-xl font-semibold mb-2">Core Concepts & Examples</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mb-6">
+                        <li>
+                            <strong class="font-bold">O(1) - Constant Time (Best) ✅:</strong> The operation takes the same amount of time regardless of the input size n.
+                            <div class="code-block mt-1">
+<pre><span class="keyword">function</span> <span class="function">getFirst</span>(<span class="param">arr</span>) { <span class="keyword">return</span> arr[<span class="number">0</span>]; } <span class="comment">// Direct memory access.</span></pre>
+                            </div>
+                        </li>
+                        <li>
+                            <strong class="font-bold">O(log n) - Logarithmic Time (Great) 📘:</strong> Time grows very slowly, proportional to the number of times the input can be divided by two. This is typical for Binary Search.
+                        </li>
+                        <li>
+                            <strong class="font-bold">O(n) - Linear Time (Fair) 🟡:</strong> The time taken grows directly proportional to the input size n. If n doubles, the time roughly doubles.
+                            <div class="code-block mt-1">
+<pre><span class="keyword">function</span> <span class="function">sumAll</span>(<span class="param">arr</span>) { <span class="comment">// Must iterate over every element once.</span>
+  <span class="keyword">let</span> total = <span class="number">0</span>;
+  <span class="keyword">for</span> (<span class="keyword">let</span> x <span class="keyword">of</span> arr) { total += x; }
+  <span class="keyword">return</span> total;
+}</pre>
+                            </div>
+                        </li>
+                        <li>
+                            <strong class="font-bold">O(n log n) - Log-linear Time (Good) 🟠:</strong> Time complexity for efficient sorting algorithms like Merge Sort or Quick Sort. It scales slightly worse than linear but much better than quadratic.
+                        </li>
+                        <li>
+                            <strong class="font-bold">O(n²) - Quadratic Time (Poor) 🛑:</strong> The time taken grows by the square of the input size n. This usually occurs with nested loops. If n doubles, the time quadruples.
+                            <div class="code-block mt-1">
+<pre><span class="keyword">function</span> <span class="function">hasDuplicates</span>(<span class="param">arr</span>) { <span class="comment">// Nested loop structure.</span>
+  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < arr.length; i++) {
+    <span class="keyword">for</span> (<span class="keyword">let</span> j = i + <span class="number">1</span>; j < arr.length; j++) {
+      <span class="comment">// ... comparison code ...</span>
+    }
+  }
+}</pre>
+                            </div>
+                        </li>
+                    </ul>
+
+                    
+                    <h4 class="text-xl font-semibold mb-2">Visualizing Big O Efficiency Ranges</h4>
+                    <p class="mb-4">This chart provides a clear visual hierarchy of different Big O complexities, color-coded by performance from Excellent to Horrible. It emphasizes how quickly less efficient algorithms become impractical as the number of elements grows.</p>
+                    
+                    <br/>    
+                    <p class="mb-4">This chart plots the number of operations (Y axis) against the input size (n, X axis). Notice how the O(1), O(log n), and O(n) lines are barely distinguishable from each other for small n, but O(n²) immediately explodes, demonstrating the critical importance of avoiding nested loops in your algorithms. (Note: The Y axis is capped at 300 to better visualize the performance differences of the lower complexities; the O(n²) line extends far beyond the top of the chart).</p>
+                    <div class="chart-container relative h-96 w-full max-w-2xl mx-auto">
+                        <canvas id="bigOChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10"></div>
+
+            <div id="arrays" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Arrays</h2>
+                <p class="text-lg text-slate-600 mb-8">This section dives into the core of JavaScript arrays. We'll explore how they work under the hood, why some operations are lightning-fast while others are surprisingly slow, and how to choose the right method for your task. Understanding these fundamentals is crucial for writing performant and bug-free code.</p>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Array Time Complexity Cheat Sheet</h3>
+                    <p class="mb-4 text-sm text-slate-600">The "Why" is the core difference between junior and senior-level understanding. Focus on the cost of shifting (O(n)) vs. direct access/appending (O(1)).</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full big-o-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-1/3">JS Method / Operation</th>
+                                    <th class="w-1/4">Time Complexity</th>
+                                    <th>Why?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Index Access (e.g., `arr[i]`)</td>
+                                    <td>O(1) (Constant)</td>
+                                    <td>Direct memory lookup.</td>
+                                </tr>
+                                <tr>
+                                    <td>`push()`/`pop()` (End)</td>
+                                    <td>O(1) (Constant)</td>
+                                    <td>Amortized. No elements need shifting or re-indexing.</td>
+                                </tr>
+                                <tr>
+                                    <td>`shift()`/`unshift()` (Start)</td>
+                                    <td>O(n) (Linear)</td>
+                                    <td>All n elements must be re-indexed/shifted in memory. <strong class="text-red-500">AVOID in large loops!</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>`slice()`/`splice()`/`concat()`</td>
+                                    <td>O(n) (Linear)</td>
+                                    <td>Requires creating a new array and copying up to n elements.</td>
+                                </tr>
+                                <tr>
+                                    <td>`map()`, `filter()`, `reduce()`, `forEach()`</td>
+                                    <td>O(n) (Linear)</td>
+                                    <td>Must iterate over all n elements once.</td>
+                                </tr>
+                                <tr>
+                                    <td>`sort()`</td>
+                                    <td>O(n log n) (Log-linear)</td>
+                                    <td>Standard complexity for efficient comparison sorting algorithms.</td>
+                                </tr>
+                                <tr>
+                                    <td>Object/Map Key Access (`obj[key]`)</td>
+                                    <td>O(1) (Constant)</td>
+                                    <td>Hash map lookup. Critical for O(n) optimization in Two Sum/Frequency problems.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">Mutator Method Performance: O(1) vs O(n)</h3>
+                        <p class="mb-4">This chart dramatically visualizes why `unshift` is O(n) vs. `push` being O(1). Operations at the beginning force all elements to be re-indexed.</p>
+                        <div class="chart-container relative h-80 w-full max-w-lg mx-auto">
+                            <canvas id="arrayPerfChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">Shallow vs. Deep Copy (Interactive)</h3>
+                        <p class="mb-4">A <strong class="font-bold">shallow copy</strong> shares references to nested objects. A <strong class="font-bold">deep copy</strong> (`structuredClone`) is a completely independent duplicate. Click the button to see the unintended side-effect of shallow copying.</p>
+                        <div class="space-y-4">
+                            <div>
+                                <strong class="font-bold">Original Array:</strong>
+                                <span id="originalArray" class="font-mono bg-slate-200 p-1 rounded">[1, { value: 10 }]</span>
+                            </div>
+                            <div>
+                                <strong class="font-bold">Shallow Copy (`...` or `.slice()`):</strong>
+                                <span id="shallowCopyArray" class="font-mono bg-slate-200 p-1 rounded">[1, { value: 10 }]</span>
+                            </div>
+                            <div>
+                                <strong class="font-bold">Deep Copy (`structuredClone`):</strong>
+                                <span id="deepCopyArray" class="font-mono bg-slate-200 p-1 rounded">[1, { value: 10 }]</span>
+                            </div>
+                        </div>
+                        <button id="mutateBtn" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">Mutate Nested Object's Value to 99</button>
+                        <p id="mutationResult" class="mt-2 text-sm text-slate-600"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-10"></div>
+            
+            <div id="array-methods" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Array Methods Reference</h2>
+                <p class="text-lg text-slate-600 mb-8">A focused guide on the most critical JavaScript array methods, highlighting their purpose, common use cases, and performance complexity.</p>
+
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`push()` and `pop()` (End Operations)</h3>
+                    <p class="mb-2">1. Description: Adds (<strong class="font-bold">push</strong>) or removes (<strong class="font-bold">pop</strong>) an element from the <strong class="font-bold">end</strong> of an array. Both are <strong class="font-bold">mutator</strong> methods (change the original array).</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(1)</strong> (Constant Time). This is the fastest way to add/remove elements because no other elements need to be re-indexed.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">let</span> items = [<span class="string">'A'</span>, <span class="string">'B'</span>];
+items.<span class="function">push</span>(<span class="string">'C'</span>);   <span class="comment">// items is now ['A', 'B', 'C']</span>
+items.<span class="function">pop</span>();    <span class="comment">// items is now ['A', 'B']</span></pre>
+                    </div>
+                    <div class="chart-container relative h-60 w-full max-w-sm mx-auto p-4 bg-white rounded-lg shadow-inner">
+                        <canvas id="pushPopDiagram"></canvas>
+                        <p class="text-center text-sm mt-2 text-slate-500">Diagram: O(1) - Accessing the end is instantaneous.</p>
+                    </div>
+                </div>
+                
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`shift()` and `unshift()` (Start Operations)</h3>
+                    <p class="mb-2">1. Description: Removes (<strong class="font-bold">shift</strong>) or adds (<strong class="font-bold">unshift</strong>) an element from the <strong class="font-bold">beginning</strong> of an array. Both are <strong class="font-bold">mutator</strong> methods.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). <strong class="font-bold">Avoid</strong> using these frequently in large loops. When an element is added or removed from the start, every other element in the array must have its index updated (shifted), which is expensive.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">let</span> items = [<span class="string">'A'</span>, <span class="string">'B'</span>];
+items.<span class="function">unshift</span>(<span class="string">'Z'</span>); <span class="comment">// items is now ['Z', 'A', 'B'] - A and B shifted.</span>
+items.<span class="function">shift</span>();   <span class="comment">// items is now ['A', 'B'] - A and B shifted back.</pre>
+                    </div>
+                    <div class="chart-container relative h-60 w-full max-w-sm mx-auto p-4 bg-white rounded-lg shadow-inner">
+                        <canvas id="shiftUnshiftDiagram"></canvas>
+                        <p class="text-center text-sm mt-2 text-slate-500">Diagram: O(n) - Shows the cost of shifting n elements.</p>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`slice()` (Shallow Copy)</h3>
+                    <p class="mb-2">1. Description: Returns a <strong class="font-bold">new array</strong> containing a shallow copy of a portion of the original array (from `start` index up to, but not including, the `end` index).</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(k)</strong> (Linear Time), where $k$ is the number of elements being copied. It must iterate over and copy the specified $k$ elements, where $k \le n$.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> original = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+<span class="keyword">const</span> copy = original.<span class="function">slice</span>(<span class="number">1</span>, <span class="number">4</span>); <span class="comment">// [2, 3, 4] (starts at index 1, stops before 4)</span>
+<span class="comment">// The original array is unchanged (non-mutator).</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`splice()` (Insert/Delete/Replace)</h3>
+                    <p class="mb-2">1. Description: Changes the contents of an array by removing, replacing, or adding elements. It is a <strong class="font-bold">mutator</strong> method and returns the deleted elements.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Similar to `shift`/`unshift`, elements may need to be shifted in memory to accommodate the changes, depending on the index where the operation occurs.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">let</span> numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+numbers.<span class="function">splice</span>(<span class="number">2</span>, <span class="number">1</span>); <span class="comment">// Start at index 2, delete 1 element. Result: [1, 2, 4, 5]</span>
+numbers.<span class="function">splice</span>(<span class="number">1</span>, <span class="number">0</span>, <span class="string">'X'</span>, <span class="string">'Y'</span>); <span class="comment">// Start at index 1, delete 0, add 'X', 'Y'. Result: [1, 'X', 'Y', 2, 4, 5]</span></pre>
+                    </div>
+                </div>
+                
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`concat()` (Concatenation)</h3>
+                    <p class="mb-2">1. Description: Used to merge two or more arrays. This method does <strong class="font-bold">not</strong> change the existing arrays, but instead returns a <strong class="font-bold">new array</strong>.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). It must iterate over and copy all elements from both source arrays into the new array.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> arr1 = [<span class="number">1</span>, <span class="number">2</span>];
+<span class="keyword">const</span> arr2 = [<span class="number">3</span>, <span class="number">4</span>];
+<span class="keyword">const</span> merged = arr1.<span class="function">concat</span>(arr2); <span class="comment">// [1, 2, 3, 4]</span>
+<span class="comment">// The spread operator (`...`) is generally preferred for this operation: [...arr1, ...arr2]</span></pre>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Functional Methods: `map`, `filter`, `reduce` (O(n) Immutability)</h3>
+                    <p class="mb-4">These O(n) methods are the cornerstone of functional programming in JS. They all accept a callback function and always return a new array (or a single value for `reduce`), treating the original array as immutable.</p>
+                    
+                    <div class="method-section">
+                        <h4 class="text-xl font-semibold mb-2">`map()`: Transformation</h4>
+                        <p class="mb-2">1. Description: Creates a new array populated with the results of calling a provided function on every element in the calling array.</p>
+                        <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Must iterate over all $n$ elements once.</p>
+                        <div class="code-block mb-4">
+<pre><span class="keyword">const</span> numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="keyword">const</span> doubled = numbers.<span class="function">map</span>(<span class="param">num</span> => num * <span class="number">2</span>);
+
+<span class="comment">// Result: [2, 4, 6]</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="method-section">
+                        <h4 class="text-xl font-semibold mb-2">`filter()`: Selection</h4>
+                        <p class="mb-2">1. Description: Creates a new array with all elements that pass the test implemented by the provided function.</p>
+                        <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Must iterate over all $n$ elements once.</p>
+                        <div class="code-block mb-4">
+<pre><span class="keyword">const</span> numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+<span class="keyword">const</span> evenNumbers = numbers.<span class="function">filter</span>(<span class="param">num</span> => num % <span class="number">2</span> === <span class="number">0</span>);
+
+<span class="comment">// Result: [2, 4]</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="method-section">
+                        <h4 class="text-xl font-semibold mb-2">`reduce()`: Aggregation / Single Value</h4>
+                        <p class="mb-2">1. Description: Executes a user-supplied "reducer" callback function on each element of the array, in order, passing in the return value from the calculation on the preceding element. The final result is a single value.</p>
+                        <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Must iterate over all $n$ elements once.</p>
+                        <div class="code-block mb-4">
+<pre><span class="keyword">const</span> data = [<span class="number">10</span>, <span class="number">5</span>, <span class="number">20</span>];
+
+<span class="keyword">const</span> sum = data.<span class="function">reduce</span>((<span class="param">accumulator</span>, <span class="param">currentValue</span>) => {
+  <span class="keyword">return</span> accumulator + currentValue;
+}, <span class="number">0</span>); <span class="comment">// 0 is the initial value</span>
+
+<span class="comment">// Result: 35</span></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`sort()` (In-Place Sorting)</h3>
+                    <p class="mb-2">1. Description: Sorts the elements of an array <strong class="font-bold">in place</strong> and returns the reference to the same array. By default, it sorts elements as strings (alphabetically).</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n log n)</strong> (Log-linear Time). This is the standard, efficient complexity for modern comparison sorts.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> numbers = [<span class="number">10</span>, <span class="number">1</span>, <span class="number">5</span>, <span class="number">2</span>];
+numbers.<span class="function">sort</span>((<span class="param">a</span>, <span class="param">b</span>) => a - b); <span class="comment">// Essential for numeric sort: [1, 2, 5, 10]</span></pre>
+                    </div>
+                </div>
+                
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">Object/Map Key Access (Hash Map Optimization)</h3>
+                    <p class="mb-2">1. Description: The use of JavaScript Objects or Maps for storing and quickly retrieving data by a key. This technique is used to optimize array search problems from O(n²) to O(n).</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(1)</strong> (Constant Time). Looking up a key in a hash map is almost always instantaneous.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> map = <span class="keyword">new</span> Map();
+map.<span class="function">set</span>(<span class="number">5</span>, <span class="string">'five'</span>);
+<span class="keyword">let</span> value = map.<span class="function">get</span>(<span class="number">5</span>); <span class="comment">// O(1) Lookup: 'five'</span></pre>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mb-10"></div>
+            
+            <div id="strings-concept" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Strings: Fundamentals & Immutability</h2>
+                <p class="text-lg text-slate-600 mb-8">In JavaScript, strings are primitive, immutable data types used for storing and manipulating text. Understanding their properties is crucial for efficient text processing.</p>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">String Definition & Methods</h3>
+                    <p class="mb-4">JavaScript strings are used for storing and manipulating text. It can contain zero or more characters within quotes.</p>
+                    
+                    <h4 class="text-xl font-semibold mb-2">Methods to Implement Strings</h4>
+                    <p class="mb-2">There are mainly two methods for implementing strings:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-1 mb-4">
+                        <li>Use either single (') or double (") quotes to write strings.</li>
+                        <li>Quotes can be used inside a string, as long as they don't match the quotes surrounding the string.</li>
+                    </ul>
+                    <div class="code-block">
+<pre><span class="comment">// method-1 (Using different quotes)</span>
+<span class="keyword">var</span> x = <span class="string">"GeeksforGeeks"</span>;
+<span class="keyword">var</span> y = <span class="string">'A computer science portal'</span>;  
+<span class="comment">// Output: GeeksforGeeks\nA computer science portal</span>
+
+<span class="comment">// method-2 (Mixing quotes)</span>
+<span class="keyword">var</span> a = <span class="string">"'GeeksforGeeks'"</span>;
+<span class="keyword">var</span> b = <span class="string">"A 'computer' 'science' portal"</span>;     
+<span class="comment">// Output: 'GeeksforGeeks'\nA 'computer' 'science' portal</span></pre>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold mb-2 mt-6">Special Characters (Escape Sequences)</h4>
+                    <p class="mb-2">To use the same type of quotes within a string, you must use the <strong class="font-bold">backslash escape character</strong> (`\`). The backslash turns special characters into normal string characters. The sequence `\"` is used to insert a double quote in a string, and `\'` for a single quote.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> x = <span class="string">"\"GeeksforGeeks\" A \'computer science\' portal"</span>;  
+<span class="comment">// Output: "GeeksforGeeks" A 'computer science' portal</span></pre>
+                    </div>
+
+                    <h4 class="text-xl font-semibold mb-2 mt-6">String Length Property</h4>
+                    <p class="mb-2">The length of a string can be found using the <strong class="font-bold">`.length`</strong> property. This is an O(1) operation as the length is stored with the string data.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> s = <span class="string">"GeeksforGeeks"</span>;
+<span class="keyword">var</span> message=<span class="string">"Length of \""</span> + s + <span class="string">"\" is :"</span>;
+<span class="comment">// Output: Length of "GeeksforGeeks" is : 13</span></pre>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold mb-2 mt-6">String Breaking (Multi-line)</h4>
+                    <p class="mb-2">To divide a string over multiple lines for readability, the `\` symbol can be used (but is not preferred). The preferred method is to use the <strong class="font-bold">+ symbol</strong> to concatenate string literals on separate lines.</p>
+                    <div class="code-block">
+<pre><span class="keyword">var</span> longString = <span class="string">"This is a"</span> +
+                 <span class="string">"very long"</span> +
+                 <span class="string">"string."</span>;
+</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10"></div>
+            
+            <div id="string-methods" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">String Methods</h2>
+                <p class="text-lg text-slate-600 mb-8">String methods are crucial for processing and manipulating text data efficiently. Note that since strings are immutable, all these methods return a new string.</p>
+
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`split()` and `join()` (String to Array Conversion)</h3>
+                    <p class="mb-2">1. Description: <strong class="font-bold">split()</strong> divides a string into an array of substrings based on a delimiter. <strong class="font-bold">join()</strong> combines all elements of an array into a single string.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Both must iterate over the entire string or array.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> str = <span class="string">"quick-brown-fox"</span>;
+<span class="keyword">const</span> arr = str.<span class="function">split</span>(<span class="string">'-'</span>);    <span class="comment">// Result: ["quick", "brown", "fox"] (Array)</span>
+<span class="keyword">const</span> newStr = arr.<span class="function">join</span>(<span class="string">' '</span>);   <span class="comment">// Result: "quick brown fox" (String)</span></pre>
+                    </div>
+                </div>
+
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`substring()`, `slice()`, `substr()` (Extraction)</h3>
+                    <p class="mb-2">1. Description: Methods for extracting a portion of a string and returning it as a new string.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(k)</strong> (Linear Time), where $k$ is the length of the extracted substring. <strong class="font-bold">slice()</strong> is generally the preferred, modern method, similar to array slicing.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> str = <span class="string">"JavaScript"</span>;
+<span class="keyword">let</span> result = str.<span class="function">slice</span>(<span class="number">4</span>, <span class="number">10</span>);      <span class="comment">// Result: "Script" (Index 4 up to, but not including, 10)</span>
+<span class="keyword">let</span> result2 = str.<span class="function">substring</span>(<span class="number">0</span>, <span class="number">4</span>); <span class="comment">// Result: "Java"</span></pre>
+                    </div>
+                </div>
+                
+                <div class="method-section">
+                    <h3 class="text-2xl font-bold mb-2">`replace()` and `replaceAll()` (Substitution)</h3>
+                    <p class="mb-2">1. Description: Returns a new string with some or all matches of a pattern replaced by a replacement. <strong class="font-bold">replace()</strong> only replaces the first match unless a global regular expression (`/g`) is used; <strong class="font-bold">replaceAll()</strong> replaces all matches.</p>
+                    <p class="mb-2">3. Complexity: <strong class="font-bold">O(n)</strong> (Linear Time). Must iterate over the entire string to find and replace matches.</p>
+                    <div class="code-block mb-4">
+<pre><span class="keyword">const</span> str = <span class="string">"Red, Red, Blue"</span>;
+<span class="keyword">let</span> result = str.<span class="function">replace</span>(<span class="string">"Red"</span>, <span class="string">"Green"</span>);      <span class="comment">// Result: "Green, Red, Blue"</span>
+<span class="keyword">let</span> result2 = str.<span class="function">replaceAll</span>(<span class="string">"Red"</span>, <span class="string">"Green"</span>);  <span class="comment">// Result: "Green, Green, Blue"</span></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-10"></div>
+            
+            <div id="algorithms" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Core Algorithms and Techniques</h2>
+                <p class="text-lg text-slate-600 mb-8">Mastering Arrays and Strings often comes down to knowing the right pattern. These are the most common O(n) or O(log n) techniques used in interviews.</p>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">1. The Two-Pointer Technique (O(n))</h3>
+                    <p class="mb-4">This technique uses two pointers (usually at the start and end of a sorted array) that move toward each other. It is primarily used to search for pairs, reverse strings/arrays in place, or find sub-arrays efficiently.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mb-4">
+                        <li>Advantage: Reduces time complexity for searching pairs from O(n²) to O(n) (on sorted data).</li>
+                        <li>Use Case: Finding a target sum in a sorted array, checking for a palindrome, or moving zeros to the end of an array in place.</li>
+                    </ul>
+                    <div class="code-block">
+<pre><span class="keyword">function</span> <span class="function">isPalindromeTwoPointers</span>(<span class="param">s</span>) {
+  <span class="keyword">const</span> cleaned = s.<span class="function">toLowerCase</span>().<span class="function">replace</span>(/[^a-z0-9]/g, <span class="string">''</span>);
+  <span class="keyword">let</span> left = <span class="number">0</span>;
+  <span class="keyword">let</span> right = cleaned.length - <span class="number">1</span>;
+
+  <span class="keyword">while</span> (left < right) {
+    <span class="keyword">if</span> (cleaned[left] !== cleaned[right]) {
+      <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+    left++;
+    right--;
+  }
+  <span class="keyword">return</span> <span class="keyword">true</span>;
+}</pre>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">2. Hash Map / Frequency Counter (O(n))</h3>
+                    <p class="mb-4">This technique involves using a JavaScript Object or Map to store the frequency, indices, or presence of elements as you iterate over an array. This converts an O(n) lookup (searching an array) into an O(1) lookup (searching a hash map), resulting in an overall O(n) algorithm.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 mb-4">
+                        <li>Advantage: Fastest possible average time complexity for searching.</li>
+                        <li>Use Case: Two Sum problem, finding duplicate characters, anagram checking, and counting element frequencies.</li>
+                    </ul>
+                    <div class="code-block">
+<pre><span class="keyword">function</span> <span class="function">frequencyCounter</span>(<span class="param">arr</span>) {
+  <span class="keyword">const</span> freq = {};
+  <span class="keyword">for</span> (<span class="keyword">const</span> val <span class="keyword">of</span> arr) {
+    freq[val] = (freq[val] || <span class="number">0</span>) + <span class="number">1</span>;
+  }
+  <span class="keyword">return</span> freq;
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-10"></div>
+            
+            <div id="problems" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Exercises</h2>
+                <p class="text-lg text-slate-600 mb-8">Apply your knowledge of Arrays and Strings to these fundamental data structure and algorithm problems. Focus on achieving the optimal time complexity.</p>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Problem 1: Two Sum (Optimal O(n))</h3>
+                    <p class="mb-4">Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.</p>
+                    <p class="mb-2"><strong class="font-bold">Hint:</strong> Use a <strong class="font-bold">Map (Hash Table)</strong> to reduce the search time from O(n) inside the loop to O(1), achieving an overall O(n) solution.</p>
+                    <div class="code-block">
+<pre><span class="keyword">function</span> <span class="function">twoSum</span>(<span class="param">nums</span>, <span class="param">target</span>) {
+  <span class="keyword">const</span> numMap = <span class="keyword">new</span> Map();
+  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < nums.length; i++) {
+    <span class="keyword">const</span> complement = target - nums[i];
+    <span class="keyword">if</span> (numMap.<span class="function">has</span>(complement)) {
+      <span class="keyword">return</span> [numMap.<span class="function">get</span>(complement), i]; <span class="comment">// Found the pair!</span>
+    }
+    numMap.<span class="function">set</span>(nums[i], i);
+  }
+  <span class="keyword">return</span> [];
+}</pre>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">Problem 2: Palindrome Checker (O(n))</h3>
+                    <p class="mb-4">Given a string, return `true` if it is a palindrome, ignoring non-alphanumeric characters and case.</p>
+                    <p class="mb-2"><strong class="font-bold">Hint:</strong> Use the `split()`, `reverse()`, and `join()` methods for a concise O(n) solution.</p>
+                    <div class="code-block">
+<pre><span class="keyword">function</span> <span class="function">isPalindrome</span>(<span class="param">s</span>) {
+  <span class="comment">// Clean string: lowercase and remove non-alphanumeric chars</span>
+  <span class="keyword">const</span> cleaned = s.<span class="function">toLowerCase</span>().<span class="function">replace</span>(/[^a-z0-9]/g, <span class="string">''</span>);
+  
+  <span class="comment">// Simple O(n) solution using built-in methods</span>
+  <span class="keyword">const</span> reversed = cleaned.<span class="function">split</span>(<span class="string">''</span>).<span class="function">reverse</span>().<span class="function">join</span>(<span class="string">''</span>);
+  
+  <span class="keyword">return</span> cleaned === reversed;
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10"></div>
+            
+            <div id="quiz" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Quick Quiz: Arrays & Complexity</h2>
+                <p class="text-lg text-slate-600 mb-8">Test your understanding of array performance and key concepts. Select the best answer for each question and click "Submit Quiz."</p>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <form id="dsa-quiz" class="space-y-6">
+                        <div class="quiz-question" data-answer="C">
+                            <h4 class="text-xl font-semibold mb-3">1. What is the time complexity of the `Array.prototype.unshift()` method in JavaScript?</h4>
+                            <label class="block mb-2"><input type="radio" name="q1" value="A" class="mr-2"> A. O(1)</label>
+                            <label class="block mb-2"><input type="radio" name="q1" value="B" class="mr-2"> B. O(log n)</label>
+                            <label class="block mb-2"><input type="radio" name="q1" value="C" class="mr-2"> C. O(n)</label>
+                            <label class="block mb-2"><input type="radio" name="q1" value="D" class="mr-2"> D. O(n²)</label>
+                            <p class="feedback mt-2 text-sm font-semibold"></p>
+                        </div>
+
+                        <div class="quiz-question" data-answer="A">
+                            <h4 class="text-xl font-semibold mb-3">2. In Big O notation, which complexity represents the fastest (most efficient) search operation for finding a key in a JavaScript Map or Object?</h4>
+                            <label class="block mb-2"><input type="radio" name="q2" value="A" class="mr-2"> A. O(1)</label>
+                            <label class="block mb-2"><input type="radio" name="q2" value="B" class="mr-2"> B. O(n)</label>
+                            <label class="block mb-2"><input type="radio" name="q2" value="C" class="mr-2"> C. O(log n)</label>
+                            <label class="block mb-2"><input type="radio" name="q2" value="D" class="mr-2"> D. O(n log n)</label>
+                            <p class="feedback mt-2 text-sm font-semibold"></p>
+                        </div>
+                        
+                        <div class="quiz-question" data-answer="D">
+                            <h4 class="text-xl font-semibold mb-3">3. Which method is most suitable for creating an independent, immutable copy of an array containing nested objects?</h4>
+                            <label class="block mb-2"><input type="radio" name="q3" value="A" class="mr-2"> A. Array.prototype.slice()</label>
+                            <label class="block mb-2"><input type="radio" name="q3" value="B" class="mr-2"> B. The Spread Operator (`...`)</label>
+                            <label class="block mb-2"><input type="radio" name="q3" value="C" class="mr-2"> C. Array.prototype.concat()</label>
+                            <label class="block mb-2"><input type="radio" name="q3" value="D" class="mr-2"> D. structuredClone()</label>
+                            <p class="feedback mt-2 text-sm font-semibold"></p>
+                        </div>
+
+                        <div class="quiz-question" data-answer="B">
+                            <h4 class="text-xl font-semibold mb-3">4. The Two-Pointer technique is most effective when the input array is typically:</h4>
+                            <label class="block mb-2"><input type="radio" name="q4" value="A" class="mr-2"> A. Highly dynamic and mutable</label>
+                            <label class="block mb-2"><input type="radio" name="q4" value="B" class="mr-2"> B. Sorted</label>
+                            <label class="block mb-2"><input type="radio" name="q4" value="C" class="mr-2"> C. Very small (n < 10)</label>
+                            <label class="block mb-2"><input type="radio" name="q4" value="D" class="mr-2"> D. Filled only with prime numbers</label>
+                            <p class="feedback mt-2 text-sm font-semibold"></p>
+                        </div>
+
+                        <button type="submit" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition font-bold">Submit Quiz</button>
+                        <div id="quiz-result" class="mt-4 text-xl font-bold"></div>
+                    </form>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- SIDEBAR COLLAPSE LOGIC ---
+        const sidebar = document.getElementById('sidebar');
+        const toggleButton = document.getElementById('sidebar-toggle');
+        const sidebarTitle = document.getElementById('sidebar-title');
+        const sidebarTextElements = document.querySelectorAll('#sidebar .nav-link span, #shareSummaryBtn span');
+        let isCollapsed = false;
+
+        function toggleSidebar() {
+            isCollapsed = !isCollapsed;
+
+            // 1. Toggle Sidebar Width (w-64 is default, w-20 is collapsed)
+            sidebar.classList.toggle('w-64', !isCollapsed);
+            sidebar.classList.toggle('w-20', isCollapsed);
+            sidebar.classList.toggle('p-4', !isCollapsed);
+            sidebar.classList.toggle('p-2', isCollapsed);
+
+
+            // 2. Toggle Text Visibility/Opacity
+            sidebarTitle.classList.toggle('opacity-0', isCollapsed);
+            sidebarTitle.classList.toggle('w-0', isCollapsed);
+            sidebarTitle.classList.toggle('hidden', isCollapsed);
+
+            sidebarTextElements.forEach(span => {
+                // Tailwind classes for smooth hiding
+                span.classList.toggle('opacity-0', isCollapsed);
+                span.classList.toggle('w-0', isCollapsed);
+                span.classList.toggle('hidden', isCollapsed);
+                span.classList.toggle('ml-3', !isCollapsed);
+            });
+            
+            // 3. Toggle Button Icon (Chevron direction)
+            toggleButton.querySelector('i').classList.toggle('fa-chevron-left', !isCollapsed);
+            toggleButton.querySelector('i').classList.toggle('fa-chevron-right', isCollapsed);
+        }
+
+        toggleButton.addEventListener('click', toggleSidebar);
+        // --- END SIDEBAR COLLAPSE LOGIC ---
+
+
+        // --- NAVIGATION LOGIC ---
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Handle links and content sections
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    document.querySelectorAll('.content-section').forEach(c => c.classList.remove('active'));
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.add('active');
+
+                    history.pushState(null, null, this.getAttribute('href'));
+                });
+            });
+
+            // Initial load check for hash
+            const initialHash = window.location.hash || '#intro';
+            const initialLink = document.querySelector(`.nav-link[href="${initialHash}"]`);
+            if (initialLink) {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                initialLink.classList.add('active');
+
+                document.querySelectorAll('.content-section').forEach(c => c.classList.remove('active'));
+                document.getElementById(initialHash.substring(1)).classList.add('active');
+            }
+        }
+        setupNavigation();
+        // --- END NAVIGATION LOGIC ---
+
+
+        // --- QUIZ LOGIC ---
+        const quizForm = document.getElementById('dsa-quiz');
+        const quizResult = document.getElementById('quiz-result');
+
+        function handleQuizSubmit(e) {
+            e.preventDefault();
+            let score = 0;
+            const totalQuestions = 4;
+            const questions = document.querySelectorAll('.quiz-question');
+
+            questions.forEach((q, index) => {
+                const questionName = `q${index + 1}`;
+                const correctAnswer = q.getAttribute('data-answer');
+                const selectedOption = quizForm.querySelector(`input[name="${questionName}"]:checked`);
+                const feedbackElement = q.querySelector('.feedback');
+                
+                feedbackElement.textContent = '';
+                feedbackElement.classList.remove('text-green-600', 'text-red-600');
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswer) {
+                        score++;
+                        feedbackElement.textContent = 'Correct! ✅';
+                        feedbackElement.classList.add('text-green-600');
+                    } else {
+                        feedbackElement.textContent = `Incorrect. The correct answer is ${correctAnswer}. ❌`;
+                        feedbackElement.classList.add('text-red-600');
+                    }
+                } else {
+                    feedbackElement.textContent = `Please select an answer.`;
+                    feedbackElement.classList.add('text-red-600');
+                }
+            });
+
+            quizResult.textContent = `You scored ${score} out of ${totalQuestions} (${(score / totalQuestions) * 100}%)!`;
+        }
+
+        quizForm.addEventListener('submit', handleQuizSubmit);
+        // --- END QUIZ LOGIC ---
+
+
+        // --- CHART INITIALIZATION LOGIC ---
+
+        // 1. Logic for the Big O Notation Growth Curve Chart (id="bigOChart")
+        const nValues = Array.from({ length: 100 }, (_, i) => i + 1); // n = 1 to 100
+        const logN = nValues.map(n => Math.log2(n));
+        const nLogN = nValues.map(n => n * Math.log2(n));
+        const nSquared = nValues.map(n => n * n);
+
+        const bigOChartCtx = document.getElementById('bigOChart').getContext('2d');
+        new Chart(bigOChartCtx, {
+            type: 'line',
+            data: {
+                labels: nValues,
+                datasets: [
+                    {
+                        label: 'O(1) - Constant',
+                        data: nValues.map(() => 5), // Constant value for visualization
+                        borderColor: 'rgba(52, 211, 153, 1)', // Green (Best)
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'O(log n) - Logarithmic',
+                        data: logN.map(val => val * 5), // Scale log for visibility
+                        borderColor: 'rgba(59, 130, 246, 1)', // Blue (Great)
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'O(n) - Linear',
+                        data: nValues.map(val => val * 3), // Scale linear for visibility
+                        borderColor: 'rgba(251, 191, 36, 1)', // Yellow (Fair)
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'O(n log n) - Log-linear',
+                        data: nLogN.map(val => val * 3), // Scale log-linear for visibility
+                        borderColor: 'rgba(249, 115, 22, 1)', // Orange (Good)
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'O(n²) - Quadratic',
+                        data: nSquared,
+                        borderColor: 'rgba(239, 68, 68, 1)', // Red (Poor)
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        max: 300, // Cap Y axis to visualize lower complexities better
+                        title: {
+                            display: true,
+                            text: 'Operations / Time Complexity'
+                        },
+                        beginAtZero: true
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Input Size (n)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: false,
+                        text: 'Big O Notation Growth Curve'
+                    }
+                }
+            }
+        });
+
+        // 2. Logic for Array Method Performance Chart (id="arrayPerfChart")
+        const arrayPerfChartCtx = document.getElementById('arrayPerfChart').getContext('2d');
+        new Chart(arrayPerfChartCtx, {
+            type: 'line',
+            data: {
+                labels: ['10', '100', '1,000', '10,000', '100,000'],
+                datasets: [
+                    {
+                        label: 'push() / pop() (O(1) - End)',
+                        data: [1, 1, 1, 1, 1], // Constant time
+                        borderColor: 'rgba(52, 211, 153, 1)', // Green (O(1))
+                        backgroundColor: 'rgba(52, 211, 153, 0.5)',
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 5
+                    },
+                    {
+                        label: 'unshift() / shift() (O(n) - Start)',
+                        data: [1, 10, 100, 1000, 10000], // Linear time
+                        borderColor: 'rgba(239, 68, 68, 1)', // Red (O(n))
+                        backgroundColor: 'rgba(239, 68, 68, 0.5)',
+                        borderWidth: 3,
+                        fill: false,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Relative Time Cost (Lower is Better)'
+                        },
+                        type: 'logarithmic', // Use log scale for y-axis to see difference clearly
+                        beginAtZero: true
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Array Size (n)'
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: false,
+                    }
+                }
+            }
+        });
+
+        // 3. Placeholder logic for the method diagrams
+        // push/pop O(1) Diagram
+        const pushPopCtx = document.getElementById('pushPopDiagram').getContext('2d');
+        new Chart(pushPopCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Access End Index'],
+                datasets: [{
+                    label: 'Operation Cost',
+                    data: [1],
+                    backgroundColor: 'rgba(52, 211, 153, 0.8)',
+                    borderColor: 'rgba(52, 211, 153, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        max: 2,
+                        display: false
+                    },
+                    y: {
+                        display: false
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'O(1) - Low Cost' }
+                }
+            }
+        });
+
+        // shift/unshift O(n) Diagram
+        const shiftUnshiftCtx = document.getElementById('shiftUnshiftDiagram').getContext('2d');
+        new Chart(shiftUnshiftCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Shift All n Elements'],
+                datasets: [{
+                    label: 'Operation Cost',
+                    data: [10],
+                    backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        max: 12,
+                        display: false
+                    },
+                    y: {
+                        display: false
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'O(n) - High Cost (Shifting)' }
+                }
+            }
+        });
+        // --- END CHART INITIALIZATION LOGIC ---
+
+
+        // --- COPY DEMO LOGIC ---
+        const original = [1, { value: 10 }];
+        const shallowCopy = [...original]; // Spread operator for shallow copy
+        const deepCopy = structuredClone(original); // Modern deep copy method
+
+        document.getElementById('originalArray').textContent = JSON.stringify(original);
+        document.getElementById('shallowCopyArray').textContent = JSON.stringify(shallowCopy);
+        document.getElementById('deepCopyArray').textContent = JSON.stringify(deepCopy);
+
+        document.getElementById('mutateBtn').addEventListener('click', () => {
+            // Mutate the nested object in the ORIGINAL array
+            original[1].value = 99;
+
+            document.getElementById('originalArray').textContent = JSON.stringify(original);
+            document.getElementById('shallowCopyArray').textContent = JSON.stringify(shallowCopy); // This will also change
+            document.getElementById('deepCopyArray').textContent = JSON.stringify(deepCopy); // This will NOT change
+
+            document.getElementById('mutationResult').innerHTML = `
+                The <strong>Original</strong> array and the <strong>Shallow Copy</strong> now both show '99' because they share a reference to the same nested object.
+                The <strong>Deep Copy</strong> remains '10' because it received a completely new, independent object.
+            `;
+            document.getElementById('mutationResult').classList.remove('text-slate-600');
+            document.getElementById('mutationResult').classList.add('text-red-600', 'font-bold');
+        });
+        // --- END COPY DEMO LOGIC ---
+
+
+        // --- SHARE / EXPORT LOGIC ---
+        const shareSummaryBtn = document.getElementById('shareSummaryBtn');
+        
+        function handleShare() {
+            // 1. Collect all key content (Headings, Code Blocks)
+            const summary = [];
+            
+            // Collect main content from each section
+            document.querySelectorAll('.content-section').forEach(section => {
+                const sectionTitle = section.querySelector('h2').textContent;
+                summary.push(`\n========================================\n${sectionTitle}\n========================================`);
+
+                // Collect sub-headings and associated code blocks/hints
+                section.querySelectorAll('h3, h4').forEach(heading => {
+                    summary.push(`\n-- ${heading.textContent} --`);
+                    
+                    let nextSibling = heading.nextElementSibling;
+                    let content = [];
+                    // Capture immediate following paragraphs/lists/code until the next heading/section break
+                    while (nextSibling && nextSibling.tagName !== 'H3' && nextSibling.tagName !== 'H4' && !nextSibling.classList.contains('bg-white')) {
+                        if (nextSibling.classList.contains('code-block')) {
+                            content.push(nextSibling.querySelector('pre').textContent.trim());
+                        } else if (nextSibling.tagName === 'P') {
+                            content.push(nextSibling.textContent.trim());
+                        } else if (nextSibling.tagName === 'UL') {
+                            content.push(nextSibling.textContent.trim().replace(/\n\s+/g, '\n- '));
+                        }
+                        nextSibling = nextSibling.nextElementSibling;
+                    }
+                    if (content.length > 0) {
+                        summary.push(content.join('\n\n'));
+                    }
+                });
+            });
+
+            const shareText = summary.join('\n\n').trim();
+
+            // 2. Create a new window for printing/PDF generation
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write('<html><head><title>JS DSA Training Summary</title>');
+            printWindow.document.write('<style>');
+            printWindow.document.write('body { font-family: sans-serif; padding: 20px; line-height: 1.6; color: #1e293b; }');
+            printWindow.document.write('h1 { color: #1e40af; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }');
+            printWindow.document.write('h2 { color: #1e40af; margin-top: 20px; }');
+            printWindow.document.write('pre { background-color: #f1f5f9; padding: 15px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; font-family: monospace; border: 1px solid #d1d5db; }');
+            printWindow.document.write('</style>');
+            printWindow.document.write('</head><body>');
+            
+            // Note: Using a PRE tag is best for maintaining the structure of the simple text summary.
+            printWindow.document.write('<h1>JS DSA Training Summary Report</h1>');
+            printWindow.document.write(`<pre>${shareText}</pre>`);
+
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            
+            // 3. Trigger the browser print dialogue
+            printWindow.onload = function() {
+                printWindow.print();
+            };
+        }
+
+        // Event listener for the Share Button
+        shareSummaryBtn.addEventListener('click', handleShare);
+        // --- END SHARE / EXPORT LOGIC ---
+    });
+</script>
+</body>
+</html>
