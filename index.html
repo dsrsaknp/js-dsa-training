@@ -80,7 +80,7 @@
                 <a href="#array-methods" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-tools w-6"></i> Array Methods</a>
                 <a href="#strings-concept" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-font w-6"></i> Strings</a>
                 <a href="#string-methods" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-grip-lines w-6"></i> String Methods</a>
-                <a href="#problems" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-code w-6"></i> Exercises</a>
+                <!-- <a href="#problems" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-code w-6"></i> Exercises</a> -->
                 <a href="#quiz-array-string" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-question-circle w-6"></i> Quiz on Arrays and Strings</a>
                 <a href="#quiz-complexity" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-chart-line w-6"></i> Quiz on Time Complexity</a>
                 <a href="#resources" class="nav-link px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-slate-700"><i class="fas fa-book w-6"></i> Resources</a>
@@ -98,6 +98,89 @@
                  <h2 class="text-4xl font-bold mb-4">Welcome to the session!</h2>
                 <p class="text-lg text-slate-600 mb-8">This session is designed to solidify your understanding of fundamental data structures in JavaScript throughout the week. Today's focus: Arrays and Strings. We'll move beyond the basics to focus on performance, efficiency, and by the end we'll look into the practical application of these concepts in real-world scenarios</p>
                 
+<div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">What are data structures? 💾</h3>
+                    <p class="mb-4">Data structures are specialized ways of organizing, managing, and storing data in a computer so that it can be **accessed and modified efficiently**. They are the fundamental building blocks used to design algorithms. Choosing the correct structure (like an Array, List, Tree, or Graph) is the first critical step in solving a computational problem efficiently.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Why do we need to have an understanding on data structures? 🧠</h3>
+                    <!-- <p class="mb-4 text-slate-500 italic">--- Trainees to answer ---</p> -->
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">What is an Algorithm? ⚙️</h3>
+                    <p class="mb-4">An algorithm is a **finite set of unambiguous instructions** used to solve a specific problem or perform a computation. It is the sequence of steps that a program follows to manipulate the data held within a data structure.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Good Algorithm Criteria ✅</h3>
+                    <ul class="list-decimal list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Correctness:</strong> Does the algorithm produce the desired output and give a solution in a finite number of steps?
+                        </li>
+                        <li>
+                            <strong class="font-bold">Efficiency:</strong> How much resources (in terms of memory and time) does it take to execute that? This is the primary focus of Algorithm Analysis.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Why data structures or even studying this important? 🤔</h3>
+                    <!-- <p class="mb-4 text-slate-500 italic">--- Trainees to answer ---</p> -->
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Analysis of Algorithms 📈</h3>
+                    <p class="mb-2">Algorithm analysis is the process of finding the amount of resources (time and memory) required by the algorithm to execute.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Goal of analysis:</strong> To estimate the efficiency of an algorithm by quantifying its complexity.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Run Time analysis:</strong> Predicting the time required by an algorithm, typically measured by the number of elementary operations it performs.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Compare Algorithms:</strong> Allowing us to choose the most efficient solution when multiple algorithms exist for the same problem.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Rate of growth:</strong> Examining how the running time increases as the input size ($n$) grows.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Types of Analysis 📊</h3>
+                    <p class="mb-2">Algorithms are typically analyzed by considering different scenarios of the input data:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Worst Case:</strong> The maximum number of steps an algorithm takes for any input of size $n$.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Best Case:</strong> The minimum number of steps an algorithm takes for any input of size $n$.
+                        </li>
+                        <li>
+                            <strong class="font-bold">Average Case:</strong> The expected number of steps an algorithm takes for a randomly generated input.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Asymptotic Notation (Formalizing Growth) 📐</h3>
+                    <p class="mb-2">Asymptotic notations provide a mathematical way to describe the efficiency of an algorithm as the input size tends towards infinity. They abstract away constant factors and focus purely on the rate of growth.</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>
+                            <strong class="font-bold">Big O Notation ($O$):</strong> Upper bound (Worst Case)
+                        </li>
+                        <li>
+                            <strong class="font-bold">Omega Notation ($\Omega$):</strong> Lower bound (Best Case)
+                        </li>
+                        <li>
+                            <strong class="font-bold">Theta Notation ($\Theta$):</strong> Tight bound (Average Case, where $\Omega$ and $O$ are the same)
+                        </li>
+                    </ul>
+                </div>
+
                 <div class="bg-white p-6 rounded-lg shadow-md">
                     <h3 class="text-2xl font-bold mb-4">Understanding Big O Notation ⏱️</h3>
                     
@@ -208,8 +291,64 @@
                         </table>
                     </div>
                 </div>
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+    <h3 class="text-2xl font-bold mb-4">Ways to Create an Array 🏗️</h3>
+    
+    <div class="method-section">
+        <h4 class="text-xl font-semibold mb-2">1. Array Literal `[]` (Preferred)</h4>
+        <p class="mb-2">This is the **simplest and most common** way to create an array. You define elements separated by commas inside square brackets. This method is concise and encourages readable code.</p>
+        <div class="code-block">
+<pre><span class="keyword">const</span> data = [<span class="number">10</span>, <span class="string">'Hello'</span>, <span class="keyword">true</span>];
+
+<span class="comment">// Result: [10, "Hello", true]</span></pre>
+        </div>
+    </div>
+    
+    <div class="method-section">
+        <h4 class="text-xl font-semibold mb-2">2. `new Array()` Constructor</h4>
+        <p class="mb-2">Uses the built-in `Array` constructor. While functional, it is generally **less preferred** than array literal due to potential confusion, especially when passing a single number (which sets the length, not the content).</p>
+        <div class="code-block">
+<pre><span class="comment">// With elements (similar to literal notation):</span>
+<span class="keyword">const</span> names = <span class="keyword">new</span> <span class="keyword">Array</span>(<span class="string">'Alice'</span>, <span class="string">'Bob'</span>); 
+
+<span class="comment">// With a single number (creates an empty array of that length):</span>
+<span class="keyword">const</span> largeArray = <span class="keyword">new</span> <span class="keyword">Array</span>(<span class="number">100</span>); 
+
+<span class="comment">// Result of 'names': ["Alice", "Bob"]</span></pre>
+        </div>
+    </div>
+    
+    <div class="method-section">
+        <h4 class="text-xl font-semibold mb-2">3. `Array.of()` (Reliable Single-Argument Creation)</h4>
+        <p class="mb-2">Creates a new array instance from a variable number of arguments, regardless of the number or type of the arguments. This avoids the length-setting confusion of the `new Array()` constructor.</p>
+        <div class="code-block">
+<pre><span class="comment">// Creates an array with the single element 5:</span>
+<span class="keyword">const</span> singleElement = <span class="keyword">Array</span>.<span class="function">of</span>(<span class="number">5</span>); 
+
+<span class="comment">// Creates an array with multiple elements:</span>
+<span class="keyword">const</span> multipleElements = <span class="keyword">Array</span>.<span class="function">of</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>); 
+
+<span class="comment">// Result of 'singleElement': [5]</span></pre>
+        </div>
+    </div>
+    
+    <div class="method-section">
+        <h4 class="text-xl font-semibold mb-2">4. `Array.from()` (Creating from Iterables)</h4>
+        <p class="mb-2">Used to create a new, shallow-copied `Array` instance from an array-like object (like NodeList, arguments object) or an iterable object (like Map, Set, or a String).</p>
+        <div class="code-block">
+<pre><span class="comment">// Creating an array from a string:</span>
+<span class="keyword">const</span> charArray = <span class="keyword">Array</span>.<span class="function">from</span>(<span class="string">'CODE'</span>); 
+
+<span class="comment">// Creating a numeric sequence (using a length-only array):</span>
+<span class="keyword">const</span> sequence = <span class="keyword">Array</span>.<span class="function">from</span>({<span class="keyword">length</span>: <span class="number">4</span>}, (<span class="param">_</span>, <span class="param">i</span>) => i * <span class="number">2</span>);
+
+<span class="comment">// Result of 'charArray': ["C", "O", "D", "E"]</span>
+<span class="comment">// Result of 'sequence': [0, 2, 4, 6]</span></pre>
+        </div>
+    </div>
+</div>
                 
-                <div class="grid md:grid-cols-2 gap-8">
+                <!-- <div class="grid md:grid-cols-2 gap-8">
                     <div class="bg-white p-6 rounded-lg shadow-md">
                         <h3 class="text-2xl font-bold mb-4">Mutator Method Performance: O(1) vs O(n)</h3>
                         <p class="mb-4">This chart dramatically visualizes why `unshift` is O(n) vs. `push` being O(1). (Canvas placeholder).</p>
@@ -238,7 +377,7 @@
                         <button id="mutateBtn" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">Mutate Nested Object's Value to 99</button>
                         <p id="mutationResult" class="mt-2 text-sm text-slate-600"></p>
                     </div>
-                </div>
+                </div> -->
             </div>
             
             <div class="mb-10"></div>
@@ -413,6 +552,72 @@ numbers.<span class="function">splice</span>(<span class="number">2</span>, <spa
 <div class="mb-10"></div>
             
             <div id="strings-concept" class="content-section">
+
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <h3 class="text-2xl font-bold mb-4">Ways to Create Strings 🖋️</h3>
+        
+        <div class="method-section">
+            <h4 class="text-xl font-semibold mb-2">1. String Literal (', ", or `) - The Standard Way</h4>
+            <p class="mb-2">This is the **preferred, standard** way. It creates a **primitive** string value. Single quotes, double quotes, or backticks (for template literals) all result in the same primitive type.</p>
+            <div class="code-block">
+<pre><span class="keyword">const</span> name = <span class="string">'John Doe'</span>;
+<span class="keyword">const</span> message = <span class="string">"Welcome to DSA Training!"</span>;</pre>
+            </div>
+        </div>
+
+        <div class="method-section">
+            <h4 class="text-xl font-semibold mb-2">2. Template Literals (Backticks ``) - Modern Way</h4>
+            <p class="mb-2">A modern feature allowing **string interpolation** (embedding variables using <code>${}</code>) and **multi-line strings** without special characters.</p>
+            <div class="code-block">
+<pre><span class="keyword">const</span> user = <span class="string">'Trainee'</span>;
+<span class="keyword">const</span> greeting = `<span class="string">Hello, </span><span class="keyword">${user}</span><span class="string">.
+This is a multi-line string.</span>`;</pre>
+            </div>
+        </div>
+
+        <div class="method-section">
+            <h4 class="text-xl font-semibold mb-2">3. `new String()` (Object Constructor) - Avoid!</h4>
+            <p class="mb-2">This method creates a **String object**, not a primitive string. This is **highly discouraged** as it causes unexpected behavior with equality checks and performance issues.</p>
+            <div class="code-block">
+<pre><span class="comment">// Creates a String object, not a primitive string!</span>
+<span class="keyword">const</span> objectString = <span class="keyword">new</span> <span class="function">String</span>(<span class="string">"Danger"</span>);</pre>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <h3 class="text-2xl font-bold mb-4">How Strings Look in Memory (Equality Checks) 🧠</h3>
+        <p class="mb-4">String creation illustrates the difference between **primitive values** (which use value equality) and **String objects** (which use reference equality), which is crucial for understanding `==` results.</p>
+
+        <div class="method-section">
+            <h4 class="text-xl font-semibold mb-2">Scenario 1: Primitive Strings (Value Equality)</h4>
+            <p class="mb-2">When using **string literals**, JavaScript compares the actual content of the strings. Identical string literals often point to the same memory location (string pooling).</p>
+            <div class="code-block">
+<pre><span class="keyword">let</span> str1 = <span class="string">"Hello"</span>;
+<span class="keyword">let</span> str2 = <span class="string">"Hello"</span>; <span class="comment">// Same value, same content</span>
+<span class="keyword">let</span> str3 = <span class="string">"World"</span>;
+
+<span class="function">console</span>.<span class="function">log</span>(str1 == str2); <span class="comment">// Output: true (Values are the same)</span>
+<span class="function">console</span>.<span class="function">log</span>(str1 == str3); <span class="comment">// Output: false (Values are different)</span></pre>
+            </div>
+        </div>
+        
+        <div class="method-section">
+            <h4 class="text-xl font-semibold mb-2">Scenario 2: String Objects (Reference Equality)</h4>
+            <p class="mb-2">Using `new String()` creates a new **object instance** in memory for every call. The `==` operator compares the memory **references**, not the content, which is why the result is `false` even for identical content.</p>
+            <div class="code-block">
+<pre><span class="keyword">let</span> str1 = <span class="keyword">new</span> <span class="function">String</span>(<span class="string">"John"</span>);
+<span class="keyword">let</span> str2 = <span class="keyword">new</span> <span class="function">String</span>(<span class="string">"John"</span>);
+<span class="keyword">let</span> str3 = <span class="keyword">new</span> <span class="function">String</span>(<span class="string">"Doe"</span>);
+
+<span class="function">console</span>.<span class="function">log</span>(str1 == str2); <span class="comment">// Output: false (References are different)</span>
+<span class="function">console</span>.<span class="function">log</span>(str1 == str3); <span class="comment">// Output: false (References are different)</span></pre>
+            </div>
+        </div>
+    </div>
+    
+
                 <h2 class="text-4xl font-bold mb-4">Strings: Fundamentals & Immutability</h2>
                 <p class="text-lg text-slate-600 mb-8">In JavaScript, strings are primitive, immutable data types used for storing and manipulating text. Understanding their properties is crucial for efficient text processing.</p>
 
